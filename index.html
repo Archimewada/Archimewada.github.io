@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Archi Mistri — Full-Stack .NET Developer and MCA student portfolio." />
+  <title>Archi Mistri | Full-Stack .NET Developer</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- Apply saved or system theme before first paint to avoid flash -->
+  <script>
+    (function () {
+      var saved = null;
+      try {
+        saved = localStorage.getItem('portfolio-theme');
+      } catch (e) {}
+      var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved === 'light' || saved === 'dark' ? saved : (systemDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-bs-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+  <!-- Sticky Responsive Navigation -->
+  <header class="site-header sticky-top" id="site-header">
+    <nav class="navbar navbar-expand-lg site-navbar" aria-label="Primary Navigation">
+      <div class="container">
+        <a class="navbar-brand site-logo" href="#home">
+          Archi<span class="brand-dot">.</span>
+        </a>
+
+        <!-- Theme toggle & mobile menu button -->
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <button
+            type="button"
+            class="btn theme-toggle-btn"
+            id="theme-toggle"
+            aria-label="Toggle color theme"
+            aria-pressed="false"
+            title="Toggle dark/light theme"
+          >
+            <i class="bi bi-sun-fill" id="theme-toggle-icon" aria-hidden="true"></i>
+          </button>
+
+          <button
+            class="navbar-toggler border-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#primaryNav"
+            aria-controls="primaryNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <!-- Collapsible navigation links -->
+        <div class="collapse navbar-collapse order-lg-2" id="primaryNav">
+          <ul class="navbar-nav ms-auto me-lg-3 mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home" aria-current="page">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#skills">Skills</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#education">Education</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero-section d-flex align-items-center" aria-label="Home">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <!-- Hero Copy & Actions -->
+          <div class="col-lg-7 order-2 order-lg-1 text-center text-lg-start">
+            <p class="hero-eyebrow mb-2">Hello, I'm</p>
+            <h1 class="hero-name mb-3">Archi Mistri</h1>
+
+            <p class="hero-role mb-3" aria-live="polite">
+              <span id="typed-role">Full-Stack .NET Developer</span><span class="typing-cursor" aria-hidden="true"></span>
+            </p>
+
+            <p class="hero-intro mb-4 mx-auto mx-lg-0">
+              MCA student who builds secure, scalable web apps with ASP.NET Core, EF Core and AI integration.
+            </p>
+
+            <!-- Primary CTAs & Social Icon Links -->
+            <div class="hero-actions d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-3">
+              <a
+                href="assets/resume/Archi_Mistri_Resume.pdf"
+                class="btn btn-primary btn-hero-primary d-inline-flex align-items-center gap-2"
+                download
+              >
+                <i class="bi bi-download" aria-hidden="true"></i>
+                <span>Download Resume</span>
+              </a>
+
+              <a
+                href="#projects"
+                class="btn btn-outline-secondary btn-hero-secondary d-inline-flex align-items-center gap-2"
+              >
+                <span>View Projects</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+
+              <div class="hero-socials d-inline-flex align-items-center gap-2 ms-sm-1">
+                <a
+                  href="https://github.com/Archimewada"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-icon-link"
+                  aria-label="GitHub profile"
+                  title="GitHub"
+                >
+                  <i class="bi bi-github" aria-hidden="true"></i>
+                </a>
+                <a
+                  href="https://linkedin.com/in/archi-mistry-mca"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-icon-link"
+                  aria-label="LinkedIn profile"
+                  title="LinkedIn"
+                >
+                  <i class="bi bi-linkedin" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Image with Graceful Fallback -->
+          <div class="col-lg-5 order-1 order-lg-2 d-flex justify-content-center justify-content-lg-end">
+            <div class="hero-avatar-wrapper">
+              <div class="hero-avatar-frame" id="profile-avatar-frame">
+                <img
+                  src="assets/images/profile.jpg"
+                  alt="Archi Mistri portrait"
+                  class="hero-avatar-img"
+                  id="profile-image"
+                />
+                <div class="hero-avatar-fallback" id="profile-fallback" aria-hidden="true">
+                  <span class="avatar-initials">AM</span>
+                  <span class="avatar-caption">.NET &bull; AI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding" aria-label="About">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">About Me</span>
+          <h2 class="section-title">Building Clean, Intelligent Web Applications</h2>
+        </div>
+
+        <div class="row gy-4 align-items-start">
+          <div class="col-lg-10">
+            <div class="about-card reveal" data-reveal-delay="60">
+              <p class="about-text mb-0">
+                I am currently pursuing my Master of Computer Applications (MCA) at
+                <strong>Ganpat University (AMPICS)</strong>, building on a strong foundation as a
+                BCA graduate. My primary focus is designing maintainable, secure web systems with
+                <strong>ASP.NET Core</strong> and <strong>Clean Architecture</strong>. Alongside
+                full-stack .NET development, I actively explore integrating Large Language Models
+                like <strong>Google Gemini</strong> into real-world applications to create
+                practical, AI-powered user experiences.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Highlight Stat Cards -->
+        <div class="row g-3 g-md-4 mt-2">
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="stat-card h-100 reveal" data-reveal-delay="80">
+              <div class="stat-icon" aria-hidden="true">
+                <i class="bi bi-layers"></i>
+              </div>
+              <div class="stat-body">
+                <h3 class="stat-value">2 Major Projects</h3>
+                <p class="stat-meta mb-0">Full-Stack .NET &amp; AI Systems</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="stat-card h-100 reveal" data-reveal-delay="160">
+              <div class="stat-icon" aria-hidden="true">
+                <i class="bi bi-mortarboard"></i>
+              </div>
+              <div class="stat-body">
+                <h3 class="stat-value">8.39 CGPA (BCA)</h3>
+                <p class="stat-meta mb-0">Undergraduate Academic Merit</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-12 col-lg-4">
+            <div class="stat-card h-100 reveal" data-reveal-delay="240">
+              <div class="stat-icon" aria-hidden="true">
+                <i class="bi bi-trophy"></i>
+              </div>
+              <div class="stat-body">
+                <h3 class="stat-value">1st Place Tech Rangoli, TechVision-2025</h3>
+                <p class="stat-meta mb-0">Technical &amp; Creative Excellence</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-padding section-alt" aria-label="Skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Technical Stack</span>
+          <h2 class="section-title">Skills &amp; Technologies</h2>
+        </div>
+
+        <div class="row g-4">
+          <!-- Backend -->
+          <div class="col-12 col-md-6">
+            <article class="skill-card h-100 reveal" data-reveal-delay="60">
+              <div class="skill-card-header">
+                <span class="skill-icon" aria-hidden="true">
+                  <i class="bi bi-hdd-stack"></i>
+                </span>
+                <h3 class="skill-category mb-0">Backend</h3>
+              </div>
+              <ul class="skill-badges list-unstyled mb-0" aria-label="Backend skills">
+                <li class="skill-badge"><i class="bi bi-code-slash" aria-hidden="true"></i>C#</li>
+                <li class="skill-badge"><i class="bi bi-box-seam" aria-hidden="true"></i>ASP.NET Core MVC/Web API</li>
+                <li class="skill-badge"><i class="bi bi-diagram-2" aria-hidden="true"></i>Entity Framework Core</li>
+                <li class="skill-badge"><i class="bi bi-shield-lock" aria-hidden="true"></i>ASP.NET Identity</li>
+                <li class="skill-badge"><i class="bi bi-terminal" aria-hidden="true"></i>Python</li>
+                <li class="skill-badge"><i class="bi bi-braces" aria-hidden="true"></i>Django</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Frontend -->
+          <div class="col-12 col-md-6">
+            <article class="skill-card h-100 reveal" data-reveal-delay="120">
+              <div class="skill-card-header">
+                <span class="skill-icon" aria-hidden="true">
+                  <i class="bi bi-window-sidebar"></i>
+                </span>
+                <h3 class="skill-category mb-0">Frontend</h3>
+              </div>
+              <ul class="skill-badges list-unstyled mb-0" aria-label="Frontend skills">
+                <li class="skill-badge"><i class="bi bi-filetype-html" aria-hidden="true"></i>HTML5</li>
+                <li class="skill-badge"><i class="bi bi-filetype-css" aria-hidden="true"></i>CSS3</li>
+                <li class="skill-badge"><i class="bi bi-filetype-js" aria-hidden="true"></i>JavaScript</li>
+                <li class="skill-badge"><i class="bi bi-bootstrap" aria-hidden="true"></i>Bootstrap 5</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Databases -->
+          <div class="col-12 col-md-6">
+            <article class="skill-card h-100 reveal" data-reveal-delay="180">
+              <div class="skill-card-header">
+                <span class="skill-icon" aria-hidden="true">
+                  <i class="bi bi-database"></i>
+                </span>
+                <h3 class="skill-category mb-0">Databases</h3>
+              </div>
+              <ul class="skill-badges list-unstyled mb-0" aria-label="Database skills">
+                <li class="skill-badge"><i class="bi bi-server" aria-hidden="true"></i>SQL Server</li>
+                <li class="skill-badge"><i class="bi bi-database-check" aria-hidden="true"></i>PostgreSQL</li>
+                <li class="skill-badge"><i class="bi bi-collection" aria-hidden="true"></i>MongoDB</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Tools & Concepts -->
+          <div class="col-12 col-md-6">
+            <article class="skill-card h-100 reveal" data-reveal-delay="240">
+              <div class="skill-card-header">
+                <span class="skill-icon" aria-hidden="true">
+                  <i class="bi bi-tools"></i>
+                </span>
+                <h3 class="skill-category mb-0">Tools &amp; Concepts</h3>
+              </div>
+              <ul class="skill-badges list-unstyled mb-0" aria-label="Tools and concepts">
+                <li class="skill-badge"><i class="bi bi-git" aria-hidden="true"></i>Git</li>
+                <li class="skill-badge"><i class="bi bi-github" aria-hidden="true"></i>GitHub</li>
+                <li class="skill-badge"><i class="bi bi-layers" aria-hidden="true"></i>Clean Architecture</li>
+                <li class="skill-badge"><i class="bi bi-diagram-3" aria-hidden="true"></i>Repository Pattern</li>
+                <li class="skill-badge"><i class="bi bi-person-check" aria-hidden="true"></i>RBAC</li>
+                <li class="skill-badge"><i class="bi bi-plug" aria-hidden="true"></i>REST APIs</li>
+                <li class="skill-badge"><i class="bi bi-stars" aria-hidden="true"></i>Gemini API</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Projects Section -->
+    <section id="projects" class="section-padding" aria-label="Projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Featured Work</span>
+          <h2 class="section-title">Projects</h2>
+        </div>
+
+        <!-- Project cards are rendered dynamically from script.js -->
+        <div class="row g-4" id="projects-grid"></div>
+      </div>
+    </section>
+    <!-- Education, Certifications & Awards Section -->
+    <section id="education" class="section-padding section-alt" aria-label="Education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Academic Journey</span>
+          <h2 class="section-title">Education</h2>
+        </div>
+
+        <!-- Vertical Education Timeline (latest first) -->
+        <div class="timeline">
+          <article class="timeline-item reveal" data-reveal-delay="60">
+            <span class="timeline-marker is-current" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-period">June 2025 &ndash; Present</span>
+                <span class="timeline-score">Semester 2 SGPA: 9.05</span>
+              </div>
+              <h3 class="timeline-degree">MCA</h3>
+              <p class="timeline-institution mb-0">
+                Ganpat University, Acharya Motibhai Patel Institute of Computer Studies
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal" data-reveal-delay="120">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-period">June 2022 &ndash; March 2025</span>
+                <span class="timeline-score">CGPA 8.39</span>
+              </div>
+              <h3 class="timeline-degree">BCA</h3>
+              <p class="timeline-institution mb-0">
+                Hemchandracharya North Gujarat University, B.K.M IT Center, Palanpur
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal" data-reveal-delay="180">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-period">2022</span>
+                <span class="timeline-score">71.52 percentile</span>
+              </div>
+              <h3 class="timeline-degree">HSC (12th) Commerce</h3>
+              <p class="timeline-institution mb-0">
+                P.J. Girls High School, Siddhpur
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal" data-reveal-delay="240">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-card">
+              <div class="timeline-top">
+                <span class="timeline-period">2020</span>
+                <span class="timeline-score">79.33 percentile</span>
+              </div>
+              <h3 class="timeline-degree">SSC (10th)</h3>
+              <p class="timeline-institution mb-0">
+                P.J. Girls High School, Siddhpur
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Certifications -->
+        <div class="subsection-block mt-5 pt-2">
+          <div class="subsection-header reveal">
+            <h3 class="subsection-title">Certifications</h3>
+          </div>
+
+          <div class="row g-3 g-md-4">
+            <div class="col-12 col-md-6">
+              <article class="cert-card h-100 reveal" data-reveal-delay="60">
+                <div class="cert-icon" aria-hidden="true">
+                  <i class="bi bi-journal-richtext"></i>
+                </div>
+                <div class="cert-body">
+                  <h4 class="cert-title">Research Conclave</h4>
+                  <p class="cert-issuer mb-0">TechVision-2025 &bull; Sankalchand Patel University</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <article class="cert-card h-100 reveal" data-reveal-delay="120">
+                <div class="cert-icon" aria-hidden="true">
+                  <i class="bi bi-cloud-check"></i>
+                </div>
+                <div class="cert-body">
+                  <h4 class="cert-title">Fundamentals of Cloud Computing</h4>
+                  <p class="cert-issuer mb-0">Skill India</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <article class="cert-card h-100 reveal" data-reveal-delay="180">
+                <div class="cert-icon" aria-hidden="true">
+                  <i class="bi bi-database-check"></i>
+                </div>
+                <div class="cert-body">
+                  <h4 class="cert-title">SQL and NoSQL for Beginners</h4>
+                  <p class="cert-issuer mb-0">Skill India</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <article class="cert-card h-100 reveal" data-reveal-delay="240">
+                <div class="cert-icon" aria-hidden="true">
+                  <i class="bi bi-code-square"></i>
+                </div>
+                <div class="cert-body">
+                  <h4 class="cert-title">Python Programming</h4>
+                  <p class="cert-issuer mb-0">Infosys Springboard &bull; 2025</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Award -->
+        <div class="subsection-block mt-5 pt-2">
+          <div class="subsection-header reveal">
+            <h3 class="subsection-title">Awards</h3>
+          </div>
+
+          <article class="award-card reveal" data-reveal-delay="80">
+            <div class="award-icon" aria-hidden="true">
+              <i class="bi bi-trophy-fill"></i>
+            </div>
+            <div class="award-body">
+              <span class="award-badge">Achievement</span>
+              <h4 class="award-title mb-1">
+                1st Position in the &ldquo;Tech Rangoli&rdquo; competition at TechVision-2025
+              </h4>
+              <p class="award-meta mb-0">TechVision-2025</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding" aria-label="Contact">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2 class="section-title">Contact</h2>
+          <p class="contact-lead mx-auto mt-3 mb-0">
+            Feel free to reach out. I'm open to internships and full-time opportunities.
+          </p>
+        </div>
+
+        <!-- 2x2 Desktop / 1-Column Mobile Contact Cards -->
+        <div class="row g-3 g-md-4 contact-cards-grid mx-auto">
+          <div class="col-12 col-md-6">
+            <a
+              href="mailto:archimistry2k@gmail.com"
+              class="contact-info-card h-100 reveal"
+              data-reveal-delay="60"
+            >
+              <span class="contact-card-icon" aria-hidden="true">
+                <i class="bi bi-envelope"></i>
+              </span>
+              <div class="contact-card-body">
+                <span class="contact-card-label">Email</span>
+                <span class="contact-card-value">archimistry2k@gmail.com</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <div
+              class="contact-info-card h-100 reveal"
+              data-reveal-delay="120"
+            >
+              <span class="contact-card-icon" aria-hidden="true">
+                <i class="bi bi-geo-alt"></i>
+              </span>
+              <div class="contact-card-body">
+                <span class="contact-card-label">Location</span>
+                <span class="contact-card-value">Mehsana, Gujarat, India</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <a
+              href="https://linkedin.com/in/archi-mistry-mca"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-info-card h-100 reveal"
+              data-reveal-delay="180"
+            >
+              <span class="contact-card-icon" aria-hidden="true">
+                <i class="bi bi-linkedin"></i>
+              </span>
+              <div class="contact-card-body">
+                <span class="contact-card-label">LinkedIn</span>
+                <span class="contact-card-value">linkedin.com/in/archi-mistry-mca</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <a
+              href="https://github.com/Archimewada"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-info-card h-100 reveal"
+              data-reveal-delay="240"
+            >
+              <span class="contact-card-icon" aria-hidden="true">
+                <i class="bi bi-github"></i>
+              </span>
+              <div class="contact-card-body">
+                <span class="contact-card-label">GitHub</span>
+                <span class="contact-card-value">github.com/Archimewada</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <p class="footer-copy mb-0">&copy; 2026 Archi Mistri</p>
+
+        <div class="footer-socials" aria-label="Social links">
+          <a
+            href="https://github.com/Archimewada"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-icon-link"
+            aria-label="GitHub profile"
+            title="GitHub"
+          >
+            <i class="bi bi-github" aria-hidden="true"></i>
+          </a>
+          <a
+            href="https://linkedin.com/in/archi-mistry-mca"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-icon-link"
+            aria-label="LinkedIn profile"
+            title="LinkedIn"
+          >
+            <i class="bi bi-linkedin" aria-hidden="true"></i>
+          </a>
+          <a
+            href="mailto:archimistry2k@gmail.com"
+            class="social-icon-link"
+            aria-label="Email Archi Mistri"
+            title="Email"
+          >
+            <i class="bi bi-envelope" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <a
+          href="#home"
+          class="btn btn-back-to-top d-inline-flex align-items-center gap-2"
+          aria-label="Back to top"
+        >
+          <span>Back to top</span>
+          <i class="bi bi-arrow-up" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom Scripts -->
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
